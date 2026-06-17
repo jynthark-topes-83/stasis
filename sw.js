@@ -1,4 +1,4 @@
-const CACHE = 'stasis-v8';
+const CACHE = 'stasis';
 const ASSETS = [
   './stasis.html',
   './manifest.json',

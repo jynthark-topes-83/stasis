@@ -108,6 +108,23 @@
     .completion-overlay.show{display:flex;animation:completionIn 4s ease forwards;}
     .completion-title{font-size:2.8rem;letter-spacing:0.55em;color:var(--cyan);text-shadow:0 0 28px var(--cyan),0 0 80px rgba(var(--c-rgb),0.55);text-transform:uppercase;}
     .completion-sub{font-size:0.6rem;letter-spacing:0.35em;color:var(--text-dim);text-transform:uppercase;}
+    @media(max-width:680px){
+      header{flex-direction:column;align-items:center;gap:0.9rem;padding:1rem 1rem 0.9rem;}
+      .brand-title{font-size:2rem;letter-spacing:0.35em;}
+      .brand-sub,.brand-copy{text-align:center;}
+      .sys-status{display:none;}
+      .hdr-center{width:100%;}
+      .hdr-group{padding:0 0.7rem;}
+      .snd-ctrl-bar{gap:0.25rem;}
+      .orb-wrap{min-height:240px;margin-bottom:1.4rem;}
+      .phase-label{font-size:0.82rem;letter-spacing:0.3em;}
+      .phase-timer{font-size:2.6rem;min-height:3.2rem;}
+      .coherence-wrap{margin-bottom:1.4rem;}
+      .protocol-grid{grid-template-columns:1fr;gap:0.6rem;}
+      .start-btn{font-size:0.72rem;padding:0.85rem 2rem;letter-spacing:0.3em;}
+      .rand-btn{bottom:20px;right:20px;font-size:0.46rem;padding:0.38rem 0.70rem;}
+      .corner{width:28px;height:28px;}
+    }
   </style>
 </head>
 <body data-skin="cryo">
