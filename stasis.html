@@ -571,6 +571,7 @@
       FORM_KEYS.forEach(k=>{groups[k].visible=(k===currentForm);});
     }
     function triggerEasterEgg(){
+      eggClicks=0;clearTimeout(eggTimer);
       const title=document.getElementById('brandTitle');
       title.classList.remove('egg-flash');void title.offsetWidth;title.classList.add('egg-flash');
       setTimeout(()=>title.classList.remove('egg-flash'),1500);
@@ -600,9 +601,10 @@
     }
     let eggClicks=0,eggTimer=null,chaosAutoTimer=null;
     document.getElementById('brandTitle').addEventListener('click',()=>{
+      if(eggActive){eggClicks=0;clearTimeout(eggTimer);return;}
       eggClicks++;clearTimeout(eggTimer);
       eggTimer=setTimeout(()=>eggClicks=0,1800);
-      if(eggClicks>=6){eggClicks=0;triggerEasterEgg();}
+      if(eggClicks>=6){triggerEasterEgg();}
     });
 
     // ── Random button ─────────────────────────────────────────────────────
