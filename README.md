@@ -1,5 +1,7 @@
 # STASIS
 
+[![Open Stasis app](https://img.shields.io/badge/Open%20App-Stasis-00f0ff?style=for-the-badge)](https://jynthark-topes-83.github.io/stasis)
+
 > **"Bring your nervous system offline."**
 
 A sci-fi themed nervous system recalibration app for people dealing with burnout, anxiety, and chronic stress. Named after cryo-stasis — the act of suspending all systems to a still, calm state. Framed as a space station protocol system rather than a wellness app.
