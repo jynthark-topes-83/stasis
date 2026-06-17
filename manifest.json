@@ -1,0 +1,41 @@
+{
+  "name": "STASIS",
+  "short_name": "STASIS",
+  "description": "Bring your nervous system offline. A sci-fi neural recalibration app for burnout, anxiety and chronic stress.",
+  "start_url": "./stasis.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#020c14",
+  "theme_color": "#00f5ff",
+  "lang": "en",
+  "categories": ["health", "lifestyle", "medical"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Cortisol Flush",
+      "short_name": "Box Breathing",
+      "description": "Start a Box Breathing session",
+      "url": "./stasis.html?proto=box"
+    },
+    {
+      "name": "Emergency Reset",
+      "short_name": "Neural Reset",
+      "description": "Start an Emergency Neural Reset",
+      "url": "./stasis.html?proto=sigh"
+    }
+  ]
+}

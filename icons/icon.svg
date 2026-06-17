@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#052238"/>
+      <stop offset="100%" stop-color="#010a10"/>
+    </radialGradient>
+    <radialGradient id="orbGrad" cx="40%" cy="35%" r="55%">
+      <stop offset="0%"   stop-color="#c8f4ff" stop-opacity="1"/>
+      <stop offset="22%"  stop-color="#00d8ff" stop-opacity="0.95"/>
+      <stop offset="55%"  stop-color="#0060d0" stop-opacity="0.85"/>
+      <stop offset="82%"  stop-color="#001e70" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#000830" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="atmo1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="atmo2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="atmo3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0.055"/>
+      <stop offset="100%" stop-color="#00f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="specular" cx="35%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="22" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="textGlow" x="-15%" y="-60%" width="130%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="starGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+
+  <!-- Stars -->
+  <g opacity="0.7">
+    <circle cx="48"  cy="60"  r="1.2" fill="white" opacity="0.55"/>
+    <circle cx="88"  cy="32"  r="0.8" fill="white" opacity="0.4"/>
+    <circle cx="132" cy="78"  r="1.0" fill="white" opacity="0.5"/>
+    <circle cx="180" cy="44"  r="0.7" fill="white" opacity="0.35"/>
+    <circle cx="320" cy="52"  r="1.1" fill="white" opacity="0.5"/>
+    <circle cx="368" cy="30"  r="0.8" fill="white" opacity="0.4"/>
+    <circle cx="420" cy="68"  r="1.0" fill="white" opacity="0.45"/>
+    <circle cx="464" cy="40"  r="0.7" fill="white" opacity="0.35"/>
+    <circle cx="56"  cy="120" r="0.9" fill="white" opacity="0.3"/>
+    <circle cx="460" cy="110" r="1.0" fill="white" opacity="0.4"/>
+    <circle cx="40"  cy="290" r="0.8" fill="white" opacity="0.3"/>
+    <circle cx="472" cy="260" r="0.9" fill="white" opacity="0.35"/>
+    <circle cx="62"  cy="380" r="0.7" fill="white" opacity="0.25"/>
+    <circle cx="450" cy="350" r="0.8" fill="white" opacity="0.3"/>
+    <circle cx="110" cy="440" r="0.9" fill="white" opacity="0.25"/>
+    <circle cx="400" cy="430" r="0.7" fill="white" opacity="0.25"/>
+    <circle cx="22"  cy="200" r="1.1" fill="white" opacity="0.4"/>
+    <circle cx="490" cy="180" r="0.9" fill="white" opacity="0.35"/>
+    <circle cx="245" cy="28"  r="0.8" fill="white" opacity="0.4"/>
+    <circle cx="295" cy="18"  r="1.0" fill="white" opacity="0.3"/>
+  </g>
+
+  <!-- Atmosphere halos -->
+  <circle cx="256" cy="212" r="156" fill="url(#atmo3)"/>
+  <circle cx="256" cy="212" r="130" fill="url(#atmo2)"/>
+  <circle cx="256" cy="212" r="108" fill="url(#atmo1)"/>
+
+  <!-- Orb outer glow -->
+  <circle cx="256" cy="212" r="90" fill="#00c8ff" opacity="0.22" filter="url(#softGlow)"/>
+
+  <!-- Orb body -->
+  <circle cx="256" cy="212" r="90" fill="url(#orbGrad)" filter="url(#glow)"/>
+
+  <!-- Orb rim -->
+  <circle cx="256" cy="212" r="90" fill="none" stroke="#00f5ff" stroke-width="1.5" stroke-opacity="0.45"/>
+
+  <!-- Specular highlight -->
+  <ellipse cx="230" cy="184" rx="42" ry="32" fill="url(#specular)"/>
+
+  <!-- Orbit ring 1 -->
+  <circle cx="256" cy="212" r="112" fill="none" stroke="#00f5ff" stroke-width="1"
+    stroke-opacity="0.22" stroke-dasharray="7 16"/>
+
+  <!-- Orbit ring 2 -->
+  <circle cx="256" cy="212" r="136" fill="none" stroke="#00f5ff" stroke-width="0.8"
+    stroke-opacity="0.10" stroke-dasharray="3 18"/>
+
+  <!-- Scan line (subtle HUD detail) -->
+  <line x1="80" y1="212" x2="140" y2="212" stroke="#00f5ff" stroke-width="0.8" stroke-opacity="0.18"/>
+  <line x1="372" y1="212" x2="432" y2="212" stroke="#00f5ff" stroke-width="0.8" stroke-opacity="0.18"/>
+
+  <!-- STASIS text -->
+  <text
+    x="256" y="358"
+    font-family="'Courier New', Courier, monospace"
+    font-size="58"
+    font-weight="700"
+    letter-spacing="14"
+    text-anchor="middle"
+    fill="#00f5ff"
+    filter="url(#textGlow)">STASIS</text>
+
+  <!-- Subtitle -->
+  <text
+    x="256" y="394"
+    font-family="'Courier New', Courier, monospace"
+    font-size="15"
+    letter-spacing="6"
+    text-anchor="middle"
+    fill="#00f5ff"
+    fill-opacity="0.38">RECALIBRATE</text>
+
+  <!-- Bottom HUD line -->
+  <line x1="96" y1="412" x2="416" y2="412" stroke="#00f5ff" stroke-width="0.7" stroke-opacity="0.15"/>
+
+  <!-- Corner accents -->
+  <path d="M30,30 L30,52 M30,30 L52,30" stroke="#00f5ff" stroke-width="1.5" stroke-opacity="0.35" fill="none"/>
+  <path d="M482,30 L482,52 M482,30 L460,30" stroke="#00f5ff" stroke-width="1.5" stroke-opacity="0.35" fill="none"/>
+  <path d="M30,482 L30,460 M30,482 L52,482" stroke="#00f5ff" stroke-width="1.5" stroke-opacity="0.35" fill="none"/>
+  <path d="M482,482 L482,460 M482,482 L460,482" stroke="#00f5ff" stroke-width="1.5" stroke-opacity="0.35" fill="none"/>
+</svg>
