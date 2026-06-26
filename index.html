@@ -546,8 +546,16 @@
     startBtn.addEventListener('click',()=>{if(!session.active)beginSession();else endSession(false);});
     const urlProto=new URLSearchParams(location.search).get('proto');
     if(urlProto&&PROTOCOLS[urlProto]){selectedProto=urlProto;document.querySelectorAll('.proto-card').forEach(c=>c.classList.toggle('active',c.dataset.proto===urlProto));}
-    function beginSession(){startAudio();Object.assign(session,{active:true,phaseIdx:0,coherence:0,startMs:Date.now()});startBtn.textContent='Abort Sequence';startBtn.classList.add('abort');document.querySelectorAll('.proto-card').forEach(c=>c.classList.add('disabled'));phaseLabel.textContent='INITIATING STASIS\u2026';phaseTimer.innerHTML='&nbsp;';breathTarget=1.0;setTimeout(tickPhase,1800);}
-    function endSession(complete){clearTimeout(session.timer);session.active=false;startBtn.textContent='Initiate Stasis';startBtn.classList.remove('abort');document.querySelectorAll('.proto-card').forEach(c=>c.classList.remove('disabled'));breathTarget=1.0;phaseLabel.textContent=complete?'STASIS ACHIEVED':'SEQUENCE ABORTED';phaseTimer.innerHTML='&nbsp;';stopAudio();setTimeout(()=>{if(!session.active)phaseLabel.textContent='Select Protocol';},3500);}
+    // While a sequence runs, lock every control except the Abort button (start-btn)
+    // and the STASIS title (so the easter egg can still reset everything).
+    function setSessionLock(locked){
+      document.querySelectorAll('.form-tab,.skin-swatch,.snd-tab,.sound-btn,.rand-btn').forEach(el=>{
+        el.style.pointerEvents=locked?'none':'';
+        el.style.opacity=locked?'0.25':'';
+      });
+    }
+    function beginSession(){startAudio();Object.assign(session,{active:true,phaseIdx:0,coherence:0,startMs:Date.now()});startBtn.textContent='Abort Sequence';startBtn.classList.add('abort');document.querySelectorAll('.proto-card').forEach(c=>c.classList.add('disabled'));setSessionLock(true);phaseLabel.textContent='INITIATING STASIS\u2026';phaseTimer.innerHTML='&nbsp;';breathTarget=1.0;setTimeout(tickPhase,1800);}
+    function endSession(complete){clearTimeout(session.timer);session.active=false;startBtn.textContent='Initiate Stasis';startBtn.classList.remove('abort');document.querySelectorAll('.proto-card').forEach(c=>c.classList.remove('disabled'));setSessionLock(false);breathTarget=1.0;phaseLabel.textContent=complete?'STASIS ACHIEVED':'SEQUENCE ABORTED';phaseTimer.innerHTML='&nbsp;';stopAudio();setTimeout(()=>{if(!session.active)phaseLabel.textContent='Select Protocol';},3500);}
     function completeSession(){if(!session.active)return;endSession(true);const ov=document.getElementById('completionOverlay');ov.classList.remove('show');void ov.offsetWidth;ov.classList.add('show');coherenceBar.style.boxShadow='0 0 18px var(--cyan),0 0 40px var(--cyan)';setTimeout(()=>{ov.classList.remove('show');coherenceBar.style.boxShadow='';},4100);}
     function tickPhase(){if(!session.active)return;const proto=PROTOCOLS[selectedProto],idx=session.phaseIdx%proto.phases.length;breathTarget=proto.scales[idx];phaseLabel.textContent=proto.phases[idx];let rem=proto.durations[idx];phaseTimer.textContent=rem;const tick=()=>{rem--;if(rem<=0){session.phaseIdx++;session.coherence=Math.min(100,session.coherence+100/(proto.phases.length*7));setCoherence(session.coherence);session.timer=setTimeout(tickPhase,0);}else{phaseTimer.textContent=rem;session.timer=setTimeout(tick,1000);}};session.timer=setTimeout(tick,1000);}
     function setCoherence(pct){coherenceBar.style.width=pct+'%';coherenceVal.textContent=Math.round(pct)+'%';if(pct>=100&&session.active)setTimeout(completeSession,400);}
@@ -572,6 +580,21 @@
     }
     function triggerEasterEgg(){
       eggClicks=0;clearTimeout(eggTimer);
+      // Reset any active stasis sequence entirely before entering chaos mode
+      if(session.active){
+        clearTimeout(session.timer);
+        session.active=false;
+        session.phaseIdx=0;
+        startBtn.textContent='Initiate Stasis';
+        startBtn.classList.remove('abort');
+        document.querySelectorAll('.proto-card').forEach(c=>c.classList.remove('disabled'));
+        breathTarget=1.0;
+        phaseTimer.innerHTML='&nbsp;';
+      }
+      // Reset coherence + session clock so everything starts fresh
+      session.coherence=0;session.startMs=null;setCoherence(0);
+      clockEl.textContent='Session: 00:00:00';
+      setSessionLock(false);
       const title=document.getElementById('brandTitle');
       title.classList.remove('egg-flash');void title.offsetWidth;title.classList.add('egg-flash');
       setTimeout(()=>title.classList.remove('egg-flash'),1500);

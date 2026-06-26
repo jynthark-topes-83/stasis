@@ -1,6 +1,6 @@
 const CACHE = 'stasis';
 const ASSETS = [
-  './stasis.html',
+  './index.html',
   './manifest.json',
   './icons/icon.svg',
 ];

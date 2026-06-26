@@ -18,7 +18,7 @@ STASIS guides you through scientifically-backed breathing protocols while an amb
 
 ## How to use
 
-Open `stasis.html` in any modern browser. That's it.
+Open `index.html` in any modern browser. That's it.
 
 1. Pick a **Protocol** (breathing pattern)
 2. Pick a **Form** and **Skin** (or hit **⟳ Random** for a randomised form + skin + sound)
@@ -107,7 +107,7 @@ The header and protocol cards use a frosted-glass dark backdrop so text remains 
 
 ## Tech
 
-- Single `stasis.html` — HTML + CSS + JS, no build step
+- Single `index.html` — HTML + CSS + JS, no build step
 - **Three.js 0.165** via CDN importmap — WebGL renderer, `MeshPhysicalMaterial`, custom GLSL shaders
 - **`UnrealBloomPass`** post-processing — real HDR GPU bloom on all forms
 - **Web Audio API** — all sound generated algorithmically, no audio files
